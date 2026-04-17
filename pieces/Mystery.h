@@ -7,22 +7,24 @@
 
 #include "Piece.h"
 
-namespace Chess
-{
-	class Mystery : public Piece {
+namespace Chess {
+class Mystery : public Piece {
 
-	public:
-		bool legal_move_shape(const Position&, const Position&) const override { return false; }
+public:
+  bool legal_move_shape(const Position &, const Position &) const override {
+    return false;
+  }
 
-		char to_ascii() const override { return is_white() ? 'M' : 'm';	}
-    
-    	std::string to_unicode() const override 
-		{ return is_white() ? "\u2687" : "\u2689"; }
+  char to_ascii() const override { return is_white() ? 'M' : 'm'; }
 
-	private:
-		Mystery(bool is_white) : Piece(is_white) {}
+  std::string to_unicode() const override {
+    return is_white() ? "\u2687" : "\u2689";
+  }
 
-		friend Piece* create_piece(const char& piece_designator);
-	};
-}
+private:
+  Mystery(bool is_white) : Piece(is_white) {}
+
+  friend Piece *create_piece(const char &piece_designator);
+};
+} // namespace Chess
 #endif // MYSTERY_H
