@@ -5,13 +5,11 @@
 | Task | Difficulty (1-5) | Dependencies | Owner | Due Date | Status |
 |---|---|---|---|---|---|
 | Set up repo | 1 | N/A | Pavan | 15 April | Done |
-| UML diagram | 1 | N/A | Gordon | 19 April | In Progress |
+| UML diagram | 1 | N/A | Gordon | 19 April | Done |
 | Implement Board add_piece function | 2 | None | Pavan | 19 April | Not Started |
-| Override Board operator() | 2 | None | Pavan | 20 April | Not Started |
+| Override Board operator() | 2 | None | Jishnu | 20 April | Done |
 | Implement Board has_valid_kings | 3 | Board operator() (to know which pieces are on the board) | Gordon | 21 April | Not Started |
-| A board to_string() helper function | 2 | 21 April | Jishnu | operator() | Not Started
-| Board extraction operator (file I/O) | 3 | Board operator() (to know where pieces are) | Jishnu | 22 April | Not Started |
-| Implement Board display() function | 3 | Board operator() to know where pieces are | Jishnu | 22 April | Not Started |
+| Implement Board display() function | 3 | Board operator() to know where pieces are | Jishnu | 22 April | Done |
 | Implement king file | 2 | None | Jishnu | 22 April | Not Started |
 | Implement queen file | 3 | None | Jishnu | 22 April | Not Started |
 | Implement rook file | 2 | None | Jishnu | 22 April | Not Started |
