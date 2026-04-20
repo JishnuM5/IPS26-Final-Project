@@ -8,7 +8,8 @@
 | UML diagram | 1 | N/A | Gordon | 19 April | In Progress |
 | Implement Board add_piece function | 2 | None | Pavan | 19 April | Not Started |
 | Override Board *operator() | 2 | None | Jishnu | 20 April | Not Started |
-| Implement Board has_valid_kings | 3 | Board *operator() (to know which pieces are on the board) | Jishnu | 21 April | Not Started |
+| Implement Board has_valid_kings | 3 | Board *operator() (to know which pieces are on the board) | Gordon | 21 April | Not Started |
+| A board to_string() helper function | 2 | 21 April | Jishnu | *operator() | Not Started
 | Board extraction operator (file I/O) | 3 | Board *operator() (to know where pieces are) | Pavan | 22 April | Not Started |
 | Implement Board display() function | 3 | Board *operator() to know where pieces are | Gordon | 22 April | Not Started |
 | Implement king file | 2 | None | Jishnu | 22 April | Not Started |
@@ -21,7 +22,8 @@
 | Implement pawn promotion in make_move | 2 | Pawn, Board *operator() | Gordon | 24 April | Not Started |
 | Implement in_check in Game | 5 | Board structure, all pieces and board structure | Pavan | 24 April | Not Started |
 | Implement make_move in Game | 5 | in_check, all pieces and board structure | Pavan | 25 April | Not Started |
-| Implement in_mate in Game | 3 | in_check, make_move, board structure (especially *operator())| Jishnu | 25 April | Not Started |
+| Implement in_mate in Game | 3 | in_check, make_move, board structure (especially *operator())| Jishnu | 24 April | Not Started |
+| Implement game insertion/extraction operators | 2 | Board structure, other Game functions (especially make move) for simulating game | Pavan | 24 April | Not started
 | Implement in_stalemate in Game | 3 | in_check, make_move, board structure (especially *operator()) | Jishnu | 25 April | Not Started |
 | Implement point_value in Game | 2 | Board *operator() | Jishnu | 25 April | Not Started |
 | Exception handling in main.cpp (L and M commands) | 4 | Game file, all piece pieces, Board file (especially operator>>) | Gordon | 25 April | Not Started |
