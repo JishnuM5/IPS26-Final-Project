@@ -1,4 +1,4 @@
-**Team Members: Jishnu Mehta (jmehta8), Pavan Nathani (pnathan3), Gordon Lee (glee97)**
+**Team Members: Jishnu Mehta (jmehta8), Pavan Nathani (pnathan3), Gordon Lee (glee97)** 
 
 ## CS220 Final Project: Development Plan
 
