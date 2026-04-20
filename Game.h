@@ -3,7 +3,7 @@
 
 #include "Board.h"
 #include "Exceptions.h"
-#include "pieces/Piece.h"
+#include "Piece.h"
 #include <iostream>
 
 namespace Chess {

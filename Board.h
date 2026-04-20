@@ -1,14 +1,14 @@
 #ifndef BOARD_H
 #define BOARD_H
 
-#include "pieces/Bishop.h"
-#include "pieces/King.h"
-#include "pieces/Knight.h"
-#include "pieces/Mystery.h"
-#include "pieces/Pawn.h"
-#include "pieces/Piece.h"
-#include "pieces/Queen.h"
-#include "pieces/Rook.h"
+#include "Bishop.h"
+#include "King.h"
+#include "Knight.h"
+#include "Mystery.h"
+#include "Pawn.h"
+#include "Piece.h"
+#include "Queen.h"
+#include "Rook.h"
 #include <iostream>
 #include <map>
 

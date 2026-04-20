@@ -4,7 +4,7 @@
 #ifndef CREATE_PIECE_H
 #define CREATE_PIECE_H
 
-#include "pieces/Piece.h"
+#include "Piece.h"
 
 namespace Chess {
 // This function returns a pointer to a piece of the specified type
