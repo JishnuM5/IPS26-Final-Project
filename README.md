@@ -26,7 +26,7 @@
 | Exception handling in main.cpp (L and M commands) | 4 | Game file, all piece pieces, Board file (especially operator>>) | Everybody | 25 April | Not Started |
 | Memory leak checks | 2 | All implementation done | Everyone | 26 April | Not Started |
 | Test and debug respective functions | 3 | All implementation done | Everyone | 26 April | Not Started |
-| README + git log + submission prep | 1 | Everything must be complete for submission prep | 26 April | TBD | Not Started | 
+| README + git log + submission prep | 1 | Everything must be complete for submission prep | TBD | 26 April | Not Started | 
 
 During testing, each function should:
 * Successfully run without memory leaks
