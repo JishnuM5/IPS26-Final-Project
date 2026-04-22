@@ -17,7 +17,7 @@
 | Implement rook file | 2 | None | Jishnu | 22 April | Not Started |
 | Implement knight file | 4 | None | Pavan | 22 April | Done |
 | Implement bishop file | 3 | None | Gordon | 22 April | Not Started |
-| Implement mystery file | 4 | None | Pavan | 23 April | Not Started |
+| Implement mystery file | 4 | None | Pavan | 23 April | Done |
 | Implement pawn file and legal_capture_shape | 3 | None | Gordon | 22 April | Not Started |
 | Implement is_valid_game | 3 | Board, all pieces | Gordon | 23 April | Not Started |
 | Implement pawn promotion in make_move | 2 | Pawn, Board operator() | Gordon | 24 April | Not Started |
