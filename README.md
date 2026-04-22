@@ -8,7 +8,7 @@
 | UML diagram | 1 | N/A | Gordon | 19 April | Done |
 | Implement Board add_piece function | 2 | None | Pavan | 19 April | Not Started |
 | Override Board operator() | 2 | None | Jishnu | 20 April | Done |
-| Implement Board has_valid_kings | 3 | Board operator() (to know which pieces are on the board) | Gordon | 21 April | Not Started |
+| Implement Board has_valid_kings | 3 | Board operator() (to know which pieces are on the board) | Gordon | 21 April | Done |
 | Implement Board display() function | 3 | None | Jishnu | 22 April | Done |
 | Implement king file | 2 | None | Jishnu | 22 April | Done |
 | Implement queen file | 3 | None | Jishnu | 22 April | Done |
