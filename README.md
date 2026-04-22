@@ -15,7 +15,7 @@
 | Implement rook file | 2 | None | Jishnu | 22 April | Done |
 | Implement knight file | 4 | None | Pavan | 22 April | Not Started |
 | Implement bishop file | 3 | None | Jishnu | 22 April | Done |
-| Implement pawn file and legal_capture_shape | 3 | None | Gordon | 22 April | Not Started |
+| Implement pawn file and legal_capture_shape | 3 | None | Gordon | 22 April | Done |
 | Implement pawn promotion in make_move | 2 | Pawn, Board operator() | Gordon | 24 April | Not Started |
 | Implement in_check in Game | 5 | Board structure, all pieces and board structure | Jishnu | 24 April | Not Started |
 | Implement make_move in Game | 5 | in_check, all pieces and board structure | Gordon | 25 April | Not Started |
