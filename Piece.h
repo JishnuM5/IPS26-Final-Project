@@ -60,6 +60,9 @@ public:
   //		Mystery:  U+2687  U+2689
   virtual std::string to_unicode() const = 0;
 
+  //so Game can check which pieces on the board is white to add points
+  friend class Game;
+  
 protected:
   // When a piece is created, its color must be provided as an argument
   Piece(bool is_white) : white(is_white) {}

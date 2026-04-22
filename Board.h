@@ -45,6 +45,9 @@ public:
   // Returns true if the board has the right number of kings on it
   bool has_valid_kings() const;
 
+  //so that Game can access private board field
+  friend class Game;
+
 private:
   // The sparse map storing the pieces, keyed off locations
   std::map<Position, Piece *> occ;

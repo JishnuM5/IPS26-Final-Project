@@ -66,9 +66,15 @@ bool Game::in_stalemate(const bool &white) const {
 
 // Return the total material point value of the designated player
 int Game::point_value(const bool &white) const {
-  /////////////////////////
-  // [REPLACE THIS STUB] //
-  /////////////////////////
+  
+  int points = 0;
+
+  for (std::map<Position, Piece *>::iterator it = board.occ.begin(); it != board.occ.end(); ++it) {
+    if (white && it->second->white) {
+      char piece = it->second->to_ascii();
+      
+    }
+  }
   return -1;
 }
 
