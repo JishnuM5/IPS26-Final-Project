@@ -26,9 +26,11 @@ bool Pawn::legal_move_shape(const Position &start, const Position &end) const {
 
 bool Pawn::legal_capture_shape(const Position &start,
                                const Position &end) const {
-  /////////////////////////
-  // [REPLACE THIS STUB] //
-  /////////////////////////
-  return false;
+  int colDiff = end.first - start.first;
+  int rowDiff = end.second - start.second;
+  if (is_white()) {
+    return ((std::abs(colDiff) == 1) && (rowDiff == 1));
+  }
+  return ((std::abs(colDiff) == 1) && (rowDiff == -1));
 }
 } // namespace Chess
