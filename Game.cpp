@@ -38,15 +38,23 @@ Game::Game() : is_white_turn(true) {
 }
 
 void Game::make_move(const Position &start, const Position &end) {
-  /////////////////////////
-  // [REPLACE THIS STUB] //
-  /////////////////////////
-
-  // When checking piece movement validity:
-  // if it moves ONLY vertical and/or horizontal (e.g. rook) and/or diagonal
-  // // (e.g. bishop), path MUST BE CLEAR
-  // if it moves in any other way, assume piece can jump (e.g. knight,
-  // //  potentially mystery piece)
+  if (start.first < 'A' || start.first > 'H' || start.second < '1' || start.second > '8') {
+    throw Exception("start position is not on board");
+  }
+  const Piece *startPiece = board(start);
+  if (startPiece == nullptr) {
+    throw Exception("no piece at start position");
+  }
+  if (end.first < 'A' || end.first > 'H' || end.second < '1' || end.second > '8') {
+    throw Exception("end position is not on board");
+  }
+  if (startPiece->is_white() != is_white_turn) {
+    throw Exception("piece color and turn do not match");
+  }
+  const Piece *endPiece = board(end);
+  if (endPiece != nullptr && endPiece->is_white() == startPiece->is_white()) {
+    throw Exception("cannot capture own piece");
+  }
 }
 
 bool Game::in_check(const bool &white) const {
