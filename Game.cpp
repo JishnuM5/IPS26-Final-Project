@@ -62,6 +62,34 @@ void Game::make_move(const Position &start, const Position &end) {
   if (!isCap && !startPiece->legal_move_shape(start, end)) {
     throw Exception("illegal move shape");
   }
+  int colDiff = end.first - start.first;
+  int rowDiff = end.second - start.second;
+  if (colDiff == 0 || rowDiff == 0 || std::abs(colDiff) == std::abs(rowDiff)) {
+    int colStep = 0;
+    int rowStep = 0;
+    if (colDiff > 0) {
+      colStep = 1;
+    }
+    else if (colDiff < 0) {
+      colStep = -1;
+    }
+    if (rowDiff > 0) {
+      rowStep = 1;
+    }
+    else if (rowDiff < 0) {
+      rowStep = -1;
+    }
+    Position curr = start;
+    curr.first += colStep;
+    curr.second += rowStep;
+    while (curr != end) {
+      if (board(curr) != nullptr) {
+        throw Exception("path is not clear");
+      }
+      curr.first += colStep;
+      curr.second += rowStep;
+    }
+  }
 }
 
 bool Game::in_check(const bool &white) const {
