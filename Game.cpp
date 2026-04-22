@@ -55,6 +55,13 @@ void Game::make_move(const Position &start, const Position &end) {
   if (endPiece != nullptr && endPiece->is_white() == startPiece->is_white()) {
     throw Exception("cannot capture own piece");
   }
+  bool isCap = (endPiece != nullptr);
+  if (isCap && !startPiece->legal_capture_shape(start, end)) {
+    throw Exception("illegal capture shape");
+  }
+  if (!isCap && !startPiece->legal_move_shape(start, end)) {
+    throw Exception("illegal move shape");
+  }
 }
 
 bool Game::in_check(const bool &white) const {
