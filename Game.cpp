@@ -72,10 +72,42 @@ bool Game::in_stalemate(const bool &white) const {
 
 // Return the total material point value of the designated player
 int Game::point_value(const bool &white) const {
-  /////////////////////////
-  // [REPLACE THIS STUB] //
-  /////////////////////////
-  return -1;
+  
+  int points = 0;
+
+  for (std::map<Position, Piece *>::const_iterator cit = board.occ.cbegin(); cit != board.occ.cend(); ++cit) {
+    if (white == cit->second->is_white()) {
+      char piece = cit->second->to_ascii();
+
+      switch(piece) {
+        case 'P':
+        case 'p':
+          points += 1;
+          break;
+        
+        case 'N':
+        case 'n':
+          points += 3;
+          break;
+        
+        case 'B':
+        case 'b':
+          points += 3;
+          break;
+        
+        case 'R':
+        case 'r':
+          points += 5;
+          break;
+        
+        case 'Q':
+        case 'q':
+          points += 9;
+          break;
+      }
+    }
+  }
+  return points;
 }
 
 std::istream &operator>>(std::istream &is, Game &game) {

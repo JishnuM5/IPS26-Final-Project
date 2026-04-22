@@ -6,14 +6,14 @@
 |---|---|---|---|---|---|
 | Set up repo | 1 | N/A | Pavan | 15 April | Done |
 | UML diagram | 1 | N/A | Gordon | 19 April | Done |
-| Implement Board add_piece function | 2 | None | Pavan | 19 April | Not Started |
+| Implement Board add_piece function | 2 | None | Pavan | 19 April | Done |
 | Override Board operator() | 2 | None | Jishnu | 20 April | Done |
 | Implement Board has_valid_kings | 3 | Board operator() (to know which pieces are on the board) | Gordon | 21 April | Done |
 | Implement Board display() function | 3 | None | Jishnu | 22 April | Done |
 | Implement king file | 2 | None | Jishnu | 22 April | Done |
 | Implement queen file | 3 | None | Jishnu | 22 April | Done |
 | Implement rook file | 2 | None | Jishnu | 22 April | Done |
-| Implement knight file | 4 | None | Pavan | 22 April | Not Started |
+| Implement knight file | 4 | None | Pavan | 22 April | Done |
 | Implement bishop file | 3 | None | Jishnu | 22 April | Done |
 | Implement pawn file and legal_capture_shape | 3 | None | Gordon | 22 April | Done |
 | Implement pawn promotion in make_move | 2 | Pawn, Board operator() | Gordon | 24 April | Not Started |
@@ -22,7 +22,7 @@
 | Implement in_mate in Game | 3 | in_check, make_move, board structure (especially operator())| Jishnu | 24 April | Not Started |
 | Implement game insertion/extraction operators | 2 | Board structure, other Game functions (especially make move) for simulating game | Gordon | 24 April | Not started
 | Implement in_stalemate in Game | 3 | in_check, make_move, board structure (especially operator()) | Jishnu | 25 April | Not Started |
-| Implement point_value in Game | 2 | Board operator() | Pavan | 25 April | Not Started |
+| Implement point_value in Game | 2 | Board operator() | Pavan | 25 April | Done |
 | Exception handling in main.cpp (L and M commands) | 4 | Game file, all piece pieces, Board file (especially operator>>) | Everybody | 25 April | Not Started |
 | Memory leak checks | 2 | All implementation done | Everyone | 26 April | Not Started |
 | Test and debug respective functions | 3 | All implementation done | Everyone | 26 April | Not Started |
