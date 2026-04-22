@@ -9,13 +9,12 @@
 | Implement Board add_piece function | 2 | None | Pavan | 19 April | Not Started |
 | Override Board operator() | 2 | None | Jishnu | 20 April | Done |
 | Implement Board has_valid_kings | 3 | Board operator() (to know which pieces are on the board) | Gordon | 21 April | Not Started |
-| Implement Board display() function | 3 | Board operator() to know where pieces are | Jishnu | 22 April | Done |
-| Implement king file | 2 | None | Jishnu | 22 April | Not Started |
-| Implement queen file | 3 | None | Jishnu | 22 April | Not Started |
-| Implement rook file | 2 | None | Jishnu | 22 April | Not Started |
+| Implement Board display() function | 3 | None | Jishnu | 22 April | Done |
+| Implement king file | 2 | None | Jishnu | 22 April | Done |
+| Implement queen file | 3 | None | Jishnu | 22 April | Done |
+| Implement rook file | 2 | None | Jishnu | 22 April | Done |
 | Implement knight file | 4 | None | Pavan | 22 April | Not Started |
-| Implement bishop file | 3 | None | Gordon | 22 April | Not Started |
-| Implement mystery file | 4 | None | Pavan | 23 April | Not Started |
+| Implement bishop file | 3 | None | Jishnu | 22 April | Done |
 | Implement pawn file and legal_capture_shape | 3 | None | Gordon | 22 April | Not Started |
 | Implement pawn promotion in make_move | 2 | Pawn, Board operator() | Gordon | 24 April | Not Started |
 | Implement in_check in Game | 5 | Board structure, all pieces and board structure | Jishnu | 24 April | Not Started |
@@ -32,3 +31,6 @@
 During testing, each function should:
 * Successfully run without memory leaks
 * Handle all edge cases/errors outlined in the documentation
+
+TODO:
+* where does check to see whether end position is in bounds happen?

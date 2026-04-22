@@ -2,9 +2,11 @@
 
 namespace Chess {
 bool Rook::legal_move_shape(const Position &start, const Position &end) const {
-  /////////////////////////
-  // [REPLACE THIS STUB] //
-  /////////////////////////
-  return false;
+  int x_diff = start.first - end.first;
+  int y_diff = start.second - end.second;
+  if (x_diff != 0 && y_diff != 0) {
+    return false;
+  }
+  return true;
 }
 } // namespace Chess
