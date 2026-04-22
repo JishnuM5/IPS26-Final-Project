@@ -41,6 +41,12 @@ void Game::make_move(const Position &start, const Position &end) {
   /////////////////////////
   // [REPLACE THIS STUB] //
   /////////////////////////
+
+  // When checking piece movement validity:
+  // if it moves ONLY vertical and/or horizontal (e.g. rook) and/or diagonal
+  // // (e.g. bishop), path MUST BE CLEAR
+  // if it moves in any other way, assume piece can jump (e.g. knight,
+  // //  potentially mystery piece)
 }
 
 bool Game::in_check(const bool &white) const {

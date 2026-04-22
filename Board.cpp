@@ -15,10 +15,11 @@ namespace Chess {
 Board::Board() {}
 
 const Piece *Board::operator()(const Position &position) const {
-  /////////////////////////
-  // [REPLACE THIS STUB] //
-  /////////////////////////
-  return NULL;
+  std::map<Position, Piece *>::const_iterator it = occ.find(position);
+  if (it != occ.end()) {
+    return it->second;
+  }
+  return nullptr;
 }
 
 void Board::add_piece(const Position &position, const char &piece_designator) {
@@ -58,11 +59,7 @@ if (!(col >= 'A' && col <= 'H' && row >= '1' && row <= '8')) {
 
 }
 
-void Board::display() const {
-  /////////////////////////
-  // [REPLACE THIS STUB] //
-  /////////////////////////
-}
+void Board::display() const { std::cout << *this; }
 
 bool Board::has_valid_kings() const {
   int white_king_count = 0;
