@@ -3,9 +3,24 @@
 
 namespace Chess {
 bool Pawn::legal_move_shape(const Position &start, const Position &end) const {
-  /////////////////////////
-  // [REPLACE THIS STUB] //
-  /////////////////////////
+  int colDiff = end.first - start.first;
+  int rowDiff = end.second - start.second;
+  if (colDiff != 0) {
+    return false;
+  }
+  int direction;
+  if (is_white()) {
+    direction = 1;
+  }
+  else {
+    direction = -1;
+  }
+  if (rowDiff == direction) {
+    return true;
+  }
+  if ((is_white() && start.second == '2' && rowDiff == 2 * direction) || (!is_white() && start.second == '7' && rowDiff == 2 * direction)) {
+    return true;
+  }
   return false;
 }
 
