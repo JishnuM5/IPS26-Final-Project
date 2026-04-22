@@ -69,13 +69,39 @@ int Game::point_value(const bool &white) const {
   
   int points = 0;
 
-  for (std::map<Position, Piece *>::iterator it = board.occ.begin(); it != board.occ.end(); ++it) {
-    if (white && it->second->white) {
-      char piece = it->second->to_ascii();
-      
+  for (std::map<Position, Piece *>::const_iterator cit = board.occ.cbegin(); cit != board.occ.cend(); ++cit) {
+    if (white == cit->second->is_white()) {
+      char piece = cit->second->to_ascii();
+
+      switch(piece) {
+        case 'P':
+        case 'p':
+          points += 1;
+          break;
+        
+        case 'N':
+        case 'n':
+          points += 3;
+          break;
+        
+        case 'B':
+        case 'b':
+          points += 3;
+          break;
+        
+        case 'R':
+        case 'r':
+          points += 5;
+          break;
+        
+        case 'Q':
+        case 'q':
+          points += 9;
+          break;
+      }
     }
   }
-  return -1;
+  return points;
 }
 
 std::istream &operator>>(std::istream &is, Game &game) {
