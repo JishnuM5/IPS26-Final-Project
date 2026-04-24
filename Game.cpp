@@ -107,60 +107,70 @@ void Game::make_move(const Position &start, const Position &end) {
 }
 
 bool Game::in_check(const bool &white) const {
-  /////////////////////////
-  // [REPLACE THIS STUB] //
-  /////////////////////////
+  // check if it is a valid legal move to any piece to move to the board point
+  for (Board::iterator it = board.begin(); it != board.end(); board++) {
+    Position pos = it->first;
+    Piece &pc = it->second;
+    if (white) {
+      if (!pc.is_white()) {
+        // can I use make_move to check whether move will be valid?
+      }
+    } else {
+      if (pc.is_white()) {
+        // check whether white pieces can capture
+      }
+    }
+  }
+
   return false;
 }
 
 bool Game::in_mate(const bool &white) const {
-  /////////////////////////
-  // [REPLACE THIS STUB] //
-  /////////////////////////
+  // move king to each square, check if king will be in check
+  // check if king currently in check
   return false;
 }
 
 bool Game::in_stalemate(const bool &white) const {
-  /////////////////////////
-  // [REPLACE THIS STUB] //
-  /////////////////////////
-  return false;
+  // move kind to each square, check if king will be in check
+  // check if king NOT currently in check
 }
 
 // Return the total material point value of the designated player
 int Game::point_value(const bool &white) const {
-  
+
   int points = 0;
 
-  for (std::map<Position, Piece *>::const_iterator cit = board.occ.cbegin(); cit != board.occ.cend(); ++cit) {
+  for (std::map<Position, Piece *>::const_iterator cit = board.occ.cbegin();
+       cit != board.occ.cend(); ++cit) {
     if (white == cit->second->is_white()) {
       char piece = cit->second->to_ascii();
 
-      switch(piece) {
-        case 'P':
-        case 'p':
-          points += 1;
-          break;
-        
-        case 'N':
-        case 'n':
-          points += 3;
-          break;
-        
-        case 'B':
-        case 'b':
-          points += 3;
-          break;
-        
-        case 'R':
-        case 'r':
-          points += 5;
-          break;
-        
-        case 'Q':
-        case 'q':
-          points += 9;
-          break;
+      switch (piece) {
+      case 'P':
+      case 'p':
+        points += 1;
+        break;
+
+      case 'N':
+      case 'n':
+        points += 3;
+        break;
+
+      case 'B':
+      case 'b':
+        points += 3;
+        break;
+
+      case 'R':
+      case 'r':
+        points += 5;
+        break;
+
+      case 'Q':
+      case 'q':
+        points += 9;
+        break;
       }
     }
   }
