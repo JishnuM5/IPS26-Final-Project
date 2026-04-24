@@ -29,6 +29,17 @@ void Board::add_piece(const Position &position, const char &piece_designator) {
   occ[position] = create_piece(piece_designator);
 }
 
+// Helper function to move piece
+void Board::move_piece(const Position &fromPos, const Position &toPos) {
+  Piece *moving = occ[fromPos];
+  if (occ.find(toPos) != occ.end()) {
+    delete occ[toPos];
+    occ.erase(toPos);
+  }
+  occ[toPos] = moving;
+  occ.erase(fromPos);
+}
+
 void Board::display() const { std::cout << *this; }
 
 bool Board::has_valid_kings() const {
