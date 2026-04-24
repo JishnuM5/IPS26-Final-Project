@@ -23,40 +23,35 @@ const Piece *Board::operator()(const Position &position) const {
 }
 
 void Board::add_piece(const Position &position, const char &piece_designator) {
-  /////////////////////////
-  // [REPLACE THIS STUB] //
-  /////////////////////////
-
-  //claim piece's identity
+  // claim piece's identity
   char c = piece_designator.to_ascii();
-  
-  //throw invalid designator error
-  if (!(c == 'K' || c == 'k' || c == 'Q' || c == 'q' || c == 'B' || c == 'b' || c == 'N' || 
-    c == 'n' || c == 'R' || c == 'r' || c == 'P' || c == 'p' || c == 'M' || c == 'm')) {
-      throw Chess::Exception("invalid designator");
-    }
-  
-  //throw invalid position error
+
+  // throw invalid designator error
+  if (!(c == 'K' || c == 'k' || c == 'Q' || c == 'q' || c == 'B' || c == 'b' ||
+        c == 'N' || c == 'n' || c == 'R' || c == 'r' || c == 'P' || c == 'p' ||
+        c == 'M' || c == 'm')) {
+    throw Chess::Exception("invalid designator");
+  }
+
+  // throw invalid position error
 
   char col = position->first;
   char row = position->second;
 
-if (!(col >= 'A' && col <= 'H' && row >= '1' && row <= '8')) {
+  if (!(col >= 'A' && col <= 'H' && row >= '1' && row <= '8')) {
     throw Chess::Exception("invalid position");
-}
-  
-  //throw occupied error
+  }
 
-  for(std::map<Position, Piece*>::iterator it = occ.begin(); it != occ.end(); ++it) {
+  // throw occupied error
+
+  for (std::map<Position, Piece *>::iterator it = occ.begin(); it != occ.end();
+       ++it) {
     if (col == it->first.first && row == it->first.second) {
       throw Chess::Exception("position is occupied");
     }
   }
 
-
-
   occ[position] = create_piece(piece_designator);
-
 }
 
 void Board::display() const { std::cout << *this; }
