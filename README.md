@@ -20,7 +20,7 @@
 | Implement in_check in Game | 5 | Board structure, all pieces and board structure | Jishnu | 24 April | Not Started |
 | Implement make_move in Game | 5 | in_check, all pieces and board structure | Gordon | 25 April | Done |
 | Implement in_mate in Game | 3 | in_check, make_move, board structure (especially operator())| Jishnu | 24 April | Not Started |
-| Implement game insertion/extraction operators | 2 | Board structure, other Game functions (especially make move) for simulating game | Gordon | 24 April | Not started
+| Implement game insertion/extraction operators | 2 | Board structure, other Game functions (especially make move) for simulating game | Gordon | 24 April | Done |
 | Implement in_stalemate in Game | 3 | in_check, make_move, board structure (especially operator()) | Jishnu | 25 April | Not Started |
 | Implement point_value in Game | 2 | Board operator() | Pavan | 25 April | Done |
 | Exception handling in main.cpp (L and M commands) | 4 | Game file, all piece pieces, Board file (especially operator>>) | Everybody | 25 April | Not Started |
