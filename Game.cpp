@@ -168,9 +168,27 @@ int Game::point_value(const bool &white) const {
 }
 
 std::istream &operator>>(std::istream &is, Game &game) {
-  /////////////////////////
-  // [REPLACE THIS STUB] //
-  /////////////////////////
+  Board temp;
+  for (char r = '8'; r >= '1'; r--) {
+    std::string line;
+    is >> line;
+    if (!is || line.length() != 8) {
+      throw Exception("error reading game file");
+    }
+    for (char c = 'A'; c <= 'H'; c++) {
+      char piece = line[c - 'A'];
+      if (piece != '-') {
+        temp.add_piece(Position(c, r), piece);
+      }
+    }
+  }
+  char turn;
+  is >> turn;
+  if (!is || (turn != 'w' && turn != 'b')) {
+    throw Exception("error reading game file");
+  }
+  game.board = temp;
+  game.is_white_turn = (turn == 'w');
   return is;
 }
 
