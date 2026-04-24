@@ -90,6 +90,13 @@ void Game::make_move(const Position &start, const Position &end) {
       curr.second += rowStep;
     }
   }
+  Game temp = *this;
+  temp.board.move_piece(start, end);
+  if (temp.in_check(is_white_turn)) {
+    throw Exception("move exposes check");
+  }
+  board.move_piece(start, end);
+  is_white_turn = !is_white_turn;
 }
 
 bool Game::in_check(const bool &white) const {
