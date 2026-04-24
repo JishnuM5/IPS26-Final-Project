@@ -13,15 +13,64 @@
 #include <map>
 
 namespace Chess {
-class Board {
+
+  class Board {
+
+  public:
+
+    class iterator {
+
+    public:
+
+      iterator(char c, char r) : col(c), row(r) {}
+
+      //Dereference
+      Position operator*() const {
+        return Position(col, row);
+      }
+
+      //Prefix overload 
+      iterator& operator++() {
+        if (col < 'H') {
+          col++;
+        }
+
+        else {
+          col = 'A';
+          row++;
+        }
+        return *this;
+      }
+
+      //post fix overload
+      iterator operator++(int) {
+        iterator tmp = *this;
+        ++(*this);
+        return tmp;
+      }
+
+      //overload == for !=
+      bool operator==(const iterator& other) const {
+        bool verdict = (col == other.col) && (row == other.row);
+        return verdict;
+      }
+
+      //!+ overload
+      bool operator!=(const iterator& other) const {
+        return !(*this == other);
+      }
+
+    private:
+      char col;
+      char row;
+    };
+
 
   // Throughout, we will be accessing board positions using Position defined in
   // Piece.h. The assumption is that the first value is the column with values
   // in
   // {'A','B','C','D','E','F','G','H'} (all caps)
   // and the second is the row, with values in {'1','2','3','4','5','6','7','8'}
-
-public:
   // Default constructor
   Board();
 
@@ -47,6 +96,16 @@ public:
 
   //so that Game can access private board field
   friend class Game;
+
+   //first square on baord is A1
+  iterator begin() const {
+    return iterator('A', '1');
+  }
+
+  //one past the board is A9
+  iterator end() const {
+    return iterator('A', '9');
+  }
 
 private:
   // The sparse map storing the pieces, keyed off locations
