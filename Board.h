@@ -39,6 +39,10 @@ public:
   // message "position is occupied"
   void add_piece(const Position &position, const char &piece_designator);
 
+  void move_piece(const Position &start, const Position &end);
+
+  void replace_piece(const Position &position, const char &piece_designator);
+
   // Displays the board by printing it to stdout
   void display() const;
 
