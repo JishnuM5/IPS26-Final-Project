@@ -38,15 +38,72 @@ Game::Game() : is_white_turn(true) {
 }
 
 void Game::make_move(const Position &start, const Position &end) {
-  /////////////////////////
-  // [REPLACE THIS STUB] //
-  /////////////////////////
-
-  // When checking piece movement validity:
-  // if it moves ONLY vertical and/or horizontal (e.g. rook) and/or diagonal
-  // // (e.g. bishop), path MUST BE CLEAR
-  // if it moves in any other way, assume piece can jump (e.g. knight,
-  // //  potentially mystery piece)
+  if (start.first < 'A' || start.first > 'H' || start.second < '1' || start.second > '8') {
+    throw Exception("start position is not on board");
+  }
+  const Piece *startPiece = board(start);
+  if (startPiece == nullptr) {
+    throw Exception("no piece at start position");
+  }
+  if (end.first < 'A' || end.first > 'H' || end.second < '1' || end.second > '8') {
+    throw Exception("end position is not on board");
+  }
+  if (startPiece->is_white() != is_white_turn) {
+    throw Exception("piece color and turn do not match");
+  }
+  const Piece *endPiece = board(end);
+  if (endPiece != nullptr && endPiece->is_white() == startPiece->is_white()) {
+    throw Exception("cannot capture own piece");
+  }
+  bool isCap = (endPiece != nullptr);
+  if (isCap && !startPiece->legal_capture_shape(start, end)) {
+    throw Exception("illegal capture shape");
+  }
+  if (!isCap && !startPiece->legal_move_shape(start, end)) {
+    throw Exception("illegal move shape");
+  }
+  int colDiff = end.first - start.first;
+  int rowDiff = end.second - start.second;
+  if (colDiff == 0 || rowDiff == 0 || std::abs(colDiff) == std::abs(rowDiff)) {
+    int colStep = 0;
+    int rowStep = 0;
+    if (colDiff > 0) {
+      colStep = 1;
+    }
+    else if (colDiff < 0) {
+      colStep = -1;
+    }
+    if (rowDiff > 0) {
+      rowStep = 1;
+    }
+    else if (rowDiff < 0) {
+      rowStep = -1;
+    }
+    Position curr = start;
+    curr.first += colStep;
+    curr.second += rowStep;
+    while (curr != end) {
+      if (board(curr) != nullptr) {
+        throw Exception("path is not clear");
+      }
+      curr.first += colStep;
+      curr.second += rowStep;
+    }
+  }
+  Game temp = *this;
+  temp.board.move_piece(start, end);
+  if (temp.in_check(is_white_turn)) {
+    throw Exception("move exposes check");
+  }
+  board.move_piece(start, end);
+  const Piece *p = board(end);
+  if (p->to_ascii() == 'P' && end.second == '8') {
+    board.replace_piece(end, 'Q');
+  }
+  if (p->to_ascii() == 'p' && end.second == '1') {
+    board.replace_piece(end, 'q');
+  }
+  is_white_turn = !is_white_turn;
 }
 
 bool Game::in_check(const bool &white) const {
