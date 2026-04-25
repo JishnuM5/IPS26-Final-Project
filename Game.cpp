@@ -2,6 +2,8 @@
 #include <cassert>
 
 namespace Chess {
+using Occ_Const_Itr = std::map<Position, Piece *>::const_iterator;
+
 /////////////////////////////////////
 // DO NOT MODIFY THIS FUNCTION!!!! //
 /////////////////////////////////////
@@ -38,14 +40,16 @@ Game::Game() : is_white_turn(true) {
 }
 
 void Game::make_move(const Position &start, const Position &end) {
-  if (start.first < 'A' || start.first > 'H' || start.second < '1' || start.second > '8') {
+  if (start.first < 'A' || start.first > 'H' || start.second < '1' ||
+      start.second > '8') {
     throw Exception("start position is not on board");
   }
   const Piece *startPiece = board(start);
   if (startPiece == nullptr) {
     throw Exception("no piece at start position");
   }
-  if (end.first < 'A' || end.first > 'H' || end.second < '1' || end.second > '8') {
+  if (end.first < 'A' || end.first > 'H' || end.second < '1' ||
+      end.second > '8') {
     throw Exception("end position is not on board");
   }
   if (startPiece->is_white() != is_white_turn) {
@@ -69,14 +73,12 @@ void Game::make_move(const Position &start, const Position &end) {
     int rowStep = 0;
     if (colDiff > 0) {
       colStep = 1;
-    }
-    else if (colDiff < 0) {
+    } else if (colDiff < 0) {
       colStep = -1;
     }
     if (rowDiff > 0) {
       rowStep = 1;
-    }
-    else if (rowDiff < 0) {
+    } else if (rowDiff < 0) {
       rowStep = -1;
     }
     Position curr = start;
@@ -107,17 +109,68 @@ void Game::make_move(const Position &start, const Position &end) {
 }
 
 bool Game::in_check(const bool &white) const {
-  // check if it is a valid legal move to any piece to move to the board point
-  for (Board::iterator it = board.begin(); it != board.end(); board++) {
-    Position pos = it->first;
-    Piece &pc = it->second;
-    if (white) {
-      if (!pc.is_white()) {
-        // can I use make_move to check whether move will be valid?
+  // Get position of king
+  const Position king_pos = get_king_pos(white);
+  bool is_attacker_white = !white;
+
+  // Check if pawn is in diagonal above
+  int dir_py = is_attacker_white ? -1 : +1;
+  char pawn = is_attacker_white ? 'P' : 'p';
+  for (int dir_px : {-1, 1}) {
+    if (pos_on_board(king_pos.first + dir_px, king_pos.second + dir_py)) {
+      const Piece *p_pc =
+          board(Position(king_pos.first + dir_px, king_pos.second + dir_py));
+      if (p_pc) {
+        if (p_pc->to_ascii() == pawn) {
+          return true;
+        }
       }
-    } else {
-      if (pc.is_white()) {
-        // check whether white pieces can capture
+    }
+  }
+
+  // Check if any opposing knights at knight jump
+  const int knight_moves[8][2] = {{1, 2},   {2, 1},   {2, -1}, {1, -2},
+                                  {-1, -2}, {-2, -1}, {-2, 1}, {-1, 2}};
+  char knight = is_attacker_white ? 'N' : 'n';
+  for (int i = 0; i < 8; i++) {
+    int nx = king_pos.first + knight_moves[i][0];
+    int ny = king_pos.second + knight_moves[i][1];
+    if (pos_on_board(nx, ny)) {
+      const Piece *n_pc = board(Position(nx, ny));
+      if (n_pc) {
+        if (n_pc->to_ascii() == knight) {
+          return true;
+        }
+      }
+    }
+  }
+
+  // Check sliding pieces
+  const int directions[8][2] = {{1, 0}, {-1, 0}, {0, 1},  {0, -1},
+                                {1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
+  for (int i = 0; i < 8; i++) {
+    if (is_sliding_check(king_pos, directions[i][0], directions[i][1],
+                         is_attacker_white)) {
+      return true;
+    }
+  }
+
+  // Check for adjacent king
+  char opp_king = is_attacker_white ? 'K' : 'k';
+  for (int dir_kx : {-1, 0, 1}) {
+    for (int dir_ky : {-1, 0, 1}) {
+      if (dir_kx == 0 && dir_ky == 0) {
+        continue;
+      }
+      int kx = king_pos.first + dir_kx;
+      int ky = king_pos.second + dir_ky;
+      if (pos_on_board(kx, ky)) {
+        const Piece *k_pc = board(Position(kx, ky));
+        if (k_pc) {
+          if (k_pc->to_ascii() == opp_king) {
+            return true;
+          }
+        }
       }
     }
   }
@@ -125,10 +178,60 @@ bool Game::in_check(const bool &white) const {
   return false;
 }
 
-bool Game::in_mate(const bool &white) const {
-  // move king to each square, check if king will be in check
-  // check if king currently in check
+Position Game::get_king_pos(const bool &white) const {
+  for (Occ_Const_Itr cit = board.occ.begin(); cit != board.occ.end(); ++cit) {
+    char pc = cit->second->to_ascii();
+    if (pc == 'K' && white) {
+      return cit->first;
+    } else if (pc == 'k' && !white) {
+      return cit->first;
+    }
+  }
+
+  // Returned when not found, although this should never happen
+  return Position('A', '9');
+}
+
+bool Game::pos_on_board(char x, char y) const {
+  return x >= 'A' && x <= 'H' && y >= '1' && y <= '8';
+}
+
+bool Game::is_sliding_check(const Position &start, int dir_x, int dir_y,
+                            bool is_attacker_white) const {
+  char rook = is_attacker_white ? 'R' : 'r';
+  char queen = is_attacker_white ? 'Q' : 'q';
+  char bishop = is_attacker_white ? 'B' : 'b';
+
+  char x = start.first + dir_x;
+  char y = start.second + dir_y;
+  while (pos_on_board(x, y)) {
+    Piece const *pc = board(Position(x, y));
+    if (pc != nullptr) {
+      if (pc->is_white() == is_attacker_white) {
+        char pc_char = pc->to_ascii();
+        if (dir_x == 0 || dir_y == 0) {
+          // Must be rook or queen to check, else a block
+          return (pc_char == rook || pc_char == queen);
+        } else {
+          // Must be bishop or queen, else a block
+          return (pc_char == bishop || pc_char == queen);
+        }
+      }
+      // Some blocking piece
+      return false;
+    }
+    x += dir_x;
+    y += dir_y;
+  }
+  // Nothing in the way
   return false;
+}
+
+bool Game::in_mate(const bool &white) const {
+  // check if king currently in check
+  // move king to each square, check if king will be in check
+
+  // check all
 }
 
 bool Game::in_stalemate(const bool &white) const {
@@ -136,13 +239,26 @@ bool Game::in_stalemate(const bool &white) const {
   // check if king NOT currently in check
 }
 
+bool Game::has_legal_moves(const bool &white) {
+  for (Occ_Const_Itr cit = board.occ.cbegin(); cit != board.occ.cend(); ++cit) {
+    const Position &start = cit->first;
+    const Piece *pc = cit->second;
+
+    // Check all possible moves by all pieces belonging to player
+    if (pc->is_white() == white) {
+      for (Board::iterator bit = board.begin(); bit != board.end(); ++bit) {
+        Position end = *bit;
+      }
+    }
+  }
+}
+
 // Return the total material point value of the designated player
 int Game::point_value(const bool &white) const {
 
   int points = 0;
 
-  for (std::map<Position, Piece *>::const_iterator cit = board.occ.cbegin();
-       cit != board.occ.cend(); ++cit) {
+  for (Occ_Const_Itr cit = board.occ.cbegin(); cit != board.occ.cend(); ++cit) {
     if (white == cit->second->is_white()) {
       char piece = cit->second->to_ascii();
 
@@ -206,8 +322,8 @@ std::istream &operator>>(std::istream &is, Game &game) {
 // DO NOT MODIFY THIS FUNCTION!!!! //
 /////////////////////////////////////
 std::ostream &operator<<(std::ostream &os, const Game &game) {
-  // Write the board out and then either the character 'w' or the character 'b',
-  // depending on whose turn it is
+  // Write the board out and then either the character 'w' or the character
+  // 'b', depending on whose turn it is
   return os << game.board << (game.turn_white() ? 'w' : 'b');
 }
 } // namespace Chess
