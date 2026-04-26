@@ -88,13 +88,15 @@ void Game::make_move(const Position &start, const Position &end) {
       start.second > '8') {
     throw Exception("start position is not on board");
   }
-  const Piece *startPiece = board(start);
-  if (startPiece == nullptr) {
-    throw Exception("no piece at start position");
-  }
+
   if (end.first < 'A' || end.first > 'H' || end.second < '1' ||
       end.second > '8') {
     throw Exception("end position is not on board");
+  }
+
+  const Piece *startPiece = board(start);
+  if (startPiece == nullptr) {
+    throw Exception("no piece at start position");
   }
   if (startPiece->is_white() != is_white_turn) {
     throw Exception("piece color and turn do not match");
