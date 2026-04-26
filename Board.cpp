@@ -2,7 +2,6 @@
 #include <map>
 #include <utility>
 #ifndef _WIN32
-#include "Terminal.h"
 #endif // !_WIN32
 #include "Board.h"
 #include "CreatePiece.h"
@@ -26,26 +25,25 @@ void Board::add_piece(const Position &position, const char &piece_designator) {
   // claim piece's identity
   char c = piece_designator;
 
-  //claim piece's identity
-  char c = piece_designator;
-  
-  //throw invalid designator error
-  if (!(c == 'K' || c == 'k' || c == 'Q' || c == 'q' || c == 'B' || c == 'b' || c == 'N' || 
-    c == 'n' || c == 'R' || c == 'r' || c == 'P' || c == 'p' || c == 'M' || c == 'm')) {
-      throw Chess::Exception("invalid designator");
-    }
-  
-  //throw invalid position error
+  // throw invalid designator error
+  if (!(c == 'K' || c == 'k' || c == 'Q' || c == 'q' || c == 'B' || c == 'b' ||
+        c == 'N' || c == 'n' || c == 'R' || c == 'r' || c == 'P' || c == 'p' ||
+        c == 'M' || c == 'm')) {
+    throw Chess::Exception("invalid designator");
+  }
+
+  // throw invalid position error
 
   char col = position.first;
   char row = position.second;
 
   if (!(col >= 'A' && col <= 'H' && row >= '1' && row <= '8')) {
     throw Chess::Exception("invalid position");
-}
-  
-  //throw occupied error
-  for(std::map<Position, Piece*>::iterator it = occ.begin(); it != occ.end(); ++it) {
+  }
+
+  // throw occupied error
+  for (std::map<Position, Piece *>::iterator it = occ.begin(); it != occ.end();
+       ++it) {
     if (col == it->first.first && row == it->first.second) {
       throw Chess::Exception("position is occupied");
     }
@@ -117,31 +115,33 @@ std::ostream &operator<<(std::ostream &os, const Board &board) {
   return os;
 }
 
-//copy constructor
+// copy constructor
 Board::Board(const Board &other) {
-  for (std::map<Position, Piece *>::const_iterator it = other.occ.begin(); it != other.occ.end(); ++it) {
+  for (std::map<Position, Piece *>::const_iterator it = other.occ.begin();
+       it != other.occ.end(); ++it) {
     if (it->second != nullptr) {
       occ[it->first] = create_piece(it->second->to_ascii());
     }
   }
 }
 
-//copy assignment
+// copy assignment
 Board &Board::operator=(const Board &other) {
   if (this != &other) {
-    for (std::map<Position, Piece *>::iterator it = occ.begin(); it != occ.end(); ++it) {
+    for (std::map<Position, Piece *>::iterator it = occ.begin();
+         it != occ.end(); ++it) {
       delete it->second;
     }
 
     occ.clear();
 
-    
-    for (std::map<Position, Piece *>::const_iterator it = other.occ.begin(); it != other.occ.end(); ++it) {
-      //begin collab w/ chatGPT 5.2
-    //pavan was struggling identifying the framework to perform a deep copy
+    for (std::map<Position, Piece *>::const_iterator it = other.occ.begin();
+         it != other.occ.end(); ++it) {
+      // begin collab w/ chatGPT 5.2
+      // pavan was struggling identifying the framework to perform a deep copy
       if (it->second != nullptr) {
         occ[it->first] = create_piece(it->second->to_ascii());
-        //end collab w/ chatGPT 5.2
+        // end collab w/ chatGPT 5.2
       }
     }
   }

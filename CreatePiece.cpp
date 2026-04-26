@@ -9,7 +9,6 @@
 #include "Pawn.h"
 #include "Queen.h"
 #include "Rook.h"
-#include <cstddef>
 
 namespace Chess {
 
