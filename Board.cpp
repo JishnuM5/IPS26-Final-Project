@@ -28,7 +28,7 @@ void Board::add_piece(const Position &position, const char &piece_designator) {
   /////////////////////////
 
   //claim piece's identity
-  char c = piece_designator.to_ascii();
+  char c = piece_designator;
   
   //throw invalid designator error
   if (!(c == 'K' || c == 'k' || c == 'Q' || c == 'q' || c == 'B' || c == 'b' || c == 'N' || 
@@ -38,15 +38,14 @@ void Board::add_piece(const Position &position, const char &piece_designator) {
   
   //throw invalid position error
 
-  char col = position->first;
-  char row = position->second;
+  char col = position.first;
+  char row = position.second;
 
 if (!(col >= 'A' && col <= 'H' && row >= '1' && row <= '8')) {
     throw Chess::Exception("invalid position");
 }
   
   //throw occupied error
-
   for(std::map<Position, Piece*>::iterator it = occ.begin(); it != occ.end(); ++it) {
     if (col == it->first.first && row == it->first.second) {
       throw Chess::Exception("position is occupied");
