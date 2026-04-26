@@ -14,4 +14,5 @@ bool Knight::legal_move_shape(const Position &start, const Position &end) const 
     return true;
   }
   return false;
+}
 } // namespace Chess
