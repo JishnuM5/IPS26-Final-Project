@@ -1,3 +1,6 @@
+// Team Members: Jishnu Mehta (jmehta8), Pavan Nathani (pnathan3), Gordon Lee
+// (glee97)
+
 #ifndef PAWN_H
 #define PAWN_H
 

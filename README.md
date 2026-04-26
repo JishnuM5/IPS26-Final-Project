@@ -17,13 +17,13 @@
 | Implement bishop file | 3 | None | Jishnu | 22 April | Done |
 | Implement pawn file and legal_capture_shape | 3 | None | Gordon | 22 April | Done |
 | Implement pawn promotion in make_move | 2 | Pawn, Board operator() | Gordon | 24 April | Done |
-| Implement in_check in Game | 5 | Board structure, all pieces and board structure | Jishnu | 24 April | Not Started |
+| Implement in_check in Game | 5 | Board structure, all pieces and board structure | Jishnu | 24 April | Done |
 | Implement make_move in Game | 5 | in_check, all pieces and board structure | Gordon | 25 April | Done |
-| Implement in_mate in Game | 3 | in_check, make_move, board structure (especially operator())| Jishnu | 24 April | Not Started |
+| Implement in_mate in Game | 3 | in_check, make_move, board structure (especially operator())| Jishnu | 24 April | Done |
 | Implement game insertion/extraction operators | 2 | Board structure, other Game functions (especially make move) for simulating game | Gordon | 24 April | Done |
-| Implement in_stalemate in Game | 3 | in_check, make_move, board structure (especially operator()) | Jishnu | 25 April | Not Started |
+| Implement in_stalemate in Game | 3 | in_check, make_move, board structure (especially operator()) | Jishnu | 25 April | Done |
 | Implement point_value in Game | 2 | Board operator() | Pavan | 25 April | Done |
-| Exception handling in main.cpp (L and M commands) | 4 | Game file, all piece pieces, Board file (especially operator>>) | Everybody | 25 April | Not Started |
+| Exception handling in main.cpp (L and M commands) | 4 | Game file, all piece pieces, Board file (especially operator>>) | Everybody | 25 April | In Progress |
 | Memory leak checks | 2 | All implementation done | Everyone | 26 April | Not Started |
 | Test and debug respective functions | 3 | All implementation done | Everyone | 26 April | Not Started |
 | README + git log + submission prep | 1 | Everything must be complete for submission prep | TBD | 26 April | Not Started | 
@@ -33,4 +33,4 @@ During testing, each function should:
 * Handle all edge cases/errors outlined in the documentation
 
 TODO:
-* where does check to see whether end position is in bounds happen?
+* does point_value have to account for mystery_piece?

@@ -1,8 +1,51 @@
+// Team Members: Jishnu Mehta (jmehta8), Pavan Nathani (pnathan3), Gordon Lee
+// (glee97)
+
 #include "Game.h"
+#include "Exceptions.h"
 #include <cassert>
 
 namespace Chess {
-using Occ_Const_Itr = std::map<Position, Piece *>::const_iterator;
+//////////////////////////////////////////
+// CONSTRUCTORS, DESTRUCTORS, OPERATORS //
+//////////////////////////////////////////
+std::istream &operator>>(std::istream &is, Game &game) {
+  Board temp;
+  for (char r = '8'; r >= '1'; r--) {
+    std::string line;
+    is >> line;
+    if (!is || line.length() != 8) {
+      throw Exception("error reading game file");
+    }
+    for (char c = 'A'; c <= 'H'; c++) {
+      char piece = line[c - 'A'];
+      if (piece != '-') {
+        temp.add_piece(Position(c, r), piece);
+      }
+    }
+  }
+  char turn;
+  is >> turn;
+  if (!is || (turn != 'w' && turn != 'b')) {
+    throw Exception("error reading game file");
+  }
+  game.board = temp;
+  game.is_white_turn = (turn == 'w');
+  return is;
+}
+
+/////////////////////////////////////
+// DO NOT MODIFY THIS FUNCTION!!!! //
+/////////////////////////////////////
+std::ostream &operator<<(std::ostream &os, const Game &game) {
+  // Write the board out and then either the character 'w' or the character
+  // 'b', depending on whose turn it is
+  return os << game.board << (game.turn_white() ? 'w' : 'b');
+}
+
+////////////////////////
+// INSTANCE FUNCTIONS //
+////////////////////////
 
 /////////////////////////////////////
 // DO NOT MODIFY THIS FUNCTION!!!! //
@@ -40,6 +83,10 @@ Game::Game() : is_white_turn(true) {
 }
 
 void Game::make_move(const Position &start, const Position &end) {
+  if (start == end) {
+    throw Exception("start position cannot be end position");
+  }
+
   if (start.first < 'A' || start.first > 'H' || start.second < '1' ||
       start.second > '8') {
     throw Exception("start position is not on board");
@@ -108,16 +155,18 @@ void Game::make_move(const Position &start, const Position &end) {
   is_white_turn = !is_white_turn;
 }
 
+// START: make move
 bool Game::in_check(const bool &white) const {
   // Get position of king
   const Position king_pos = get_king_pos(white);
   bool is_attacker_white = !white;
 
   // Check if pawn is in diagonal above
-  int dir_py = is_attacker_white ? -1 : +1;
+  int dir_py = is_attacker_white ? -1 : 1;
   char pawn = is_attacker_white ? 'P' : 'p';
   for (int dir_px : {-1, 1}) {
-    if (pos_on_board(king_pos.first + dir_px, king_pos.second + dir_py)) {
+    if (Board::pos_on_board(king_pos.first + dir_px,
+                            king_pos.second + dir_py)) {
       const Piece *p_pc =
           board(Position(king_pos.first + dir_px, king_pos.second + dir_py));
       if (p_pc) {
@@ -135,7 +184,7 @@ bool Game::in_check(const bool &white) const {
   for (int i = 0; i < 8; i++) {
     int nx = king_pos.first + knight_moves[i][0];
     int ny = king_pos.second + knight_moves[i][1];
-    if (pos_on_board(nx, ny)) {
+    if (Board::pos_on_board(nx, ny)) {
       const Piece *n_pc = board(Position(nx, ny));
       if (n_pc) {
         if (n_pc->to_ascii() == knight) {
@@ -164,7 +213,7 @@ bool Game::in_check(const bool &white) const {
       }
       int kx = king_pos.first + dir_kx;
       int ky = king_pos.second + dir_ky;
-      if (pos_on_board(kx, ky)) {
+      if (Board::pos_on_board(kx, ky)) {
         const Piece *k_pc = board(Position(kx, ky));
         if (k_pc) {
           if (k_pc->to_ascii() == opp_king) {
@@ -179,7 +228,7 @@ bool Game::in_check(const bool &white) const {
 }
 
 Position Game::get_king_pos(const bool &white) const {
-  for (Occ_Const_Itr cit = board.occ.begin(); cit != board.occ.end(); ++cit) {
+  for (Occ_Const_Itr cit = board.occ.cbegin(); cit != board.occ.cend(); ++cit) {
     char pc = cit->second->to_ascii();
     if (pc == 'K' && white) {
       return cit->first;
@@ -192,10 +241,6 @@ Position Game::get_king_pos(const bool &white) const {
   return Position('A', '9');
 }
 
-bool Game::pos_on_board(char x, char y) const {
-  return x >= 'A' && x <= 'H' && y >= '1' && y <= '8';
-}
-
 bool Game::is_sliding_check(const Position &start, int dir_x, int dir_y,
                             bool is_attacker_white) const {
   char rook = is_attacker_white ? 'R' : 'r';
@@ -204,7 +249,7 @@ bool Game::is_sliding_check(const Position &start, int dir_x, int dir_y,
 
   char x = start.first + dir_x;
   char y = start.second + dir_y;
-  while (pos_on_board(x, y)) {
+  while (Board::pos_on_board(x, y)) {
     Piece const *pc = board(Position(x, y));
     if (pc != nullptr) {
       if (pc->is_white() == is_attacker_white) {
@@ -226,7 +271,9 @@ bool Game::is_sliding_check(const Position &start, int dir_x, int dir_y,
   // Nothing in the way
   return false;
 }
+// END: make move
 
+// START: mate functions
 bool Game::in_mate(const bool &white) const {
   return (in_check(white) && !has_legal_moves(white));
 }
@@ -265,8 +312,8 @@ bool Game::has_legal_moves(const bool &white) const {
   }
   return false;
 }
+// END: mate functions
 
-// Return the total material point value of the designated player
 int Game::point_value(const bool &white) const {
 
   int points = 0;
@@ -304,39 +351,5 @@ int Game::point_value(const bool &white) const {
     }
   }
   return points;
-}
-
-std::istream &operator>>(std::istream &is, Game &game) {
-  Board temp;
-  for (char r = '8'; r >= '1'; r--) {
-    std::string line;
-    is >> line;
-    if (!is || line.length() != 8) {
-      throw Exception("error reading game file");
-    }
-    for (char c = 'A'; c <= 'H'; c++) {
-      char piece = line[c - 'A'];
-      if (piece != '-') {
-        temp.add_piece(Position(c, r), piece);
-      }
-    }
-  }
-  char turn;
-  is >> turn;
-  if (!is || (turn != 'w' && turn != 'b')) {
-    throw Exception("error reading game file");
-  }
-  game.board = temp;
-  game.is_white_turn = (turn == 'w');
-  return is;
-}
-
-/////////////////////////////////////
-// DO NOT MODIFY THIS FUNCTION!!!! //
-/////////////////////////////////////
-std::ostream &operator<<(std::ostream &os, const Game &game) {
-  // Write the board out and then either the character 'w' or the character
-  // 'b', depending on whose turn it is
-  return os << game.board << (game.turn_white() ? 'w' : 'b');
 }
 } // namespace Chess

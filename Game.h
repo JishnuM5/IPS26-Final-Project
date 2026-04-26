@@ -1,3 +1,6 @@
+// Team Members: Jishnu Mehta (jmehta8), Pavan Nathani (pnathan3), Gordon Lee
+// (glee97)
+
 #ifndef GAME_H
 #define GAME_H
 
@@ -56,18 +59,15 @@ private:
   // Is it white's turn?
   bool is_white_turn;
 
-  // in_check helper that gets the position of the king
+  // in_check: helper that gets the position of the king
   Position get_king_pos(const bool &white) const;
 
-  // in_check helper that checks whether a piece is on the board
-  bool pos_on_board(char x, char y) const;
-
-  // in_check helper that checks whether a sliding piece is checking the king in
-  // a given direction
+  // in_check: helper that checks whether a sliding piece is checking the king
+  // in a given direction
   bool is_sliding_check(const Position &start, int dir_x, int dir_y,
                         bool white_attack) const;
 
-  // in_mate/in_stalemate helper that checks whether the player has any legal
+  // in_mate/in_stalemate: helper that checks whether the player has any legal
   // moves left
   bool has_legal_moves(const bool &white) const;
 

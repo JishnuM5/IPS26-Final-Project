@@ -1,3 +1,6 @@
+// Team Members: Jishnu Mehta (jmehta8), Pavan Nathani (pnathan3), Gordon Lee
+// (glee97)
+
 #ifndef QUEEN_H
 #define QUEEN_H
 
