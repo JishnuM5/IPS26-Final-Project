@@ -69,7 +69,7 @@ private:
 
   // in_mate/in_stalemate helper that checks whether the player has any legal
   // moves left
-  bool has_legal_moves(const bool &white);
+  bool has_legal_moves(const bool &white) const;
 
   // Writes the board out to a stream
   friend std::ostream &operator<<(std::ostream &os, const Game &game);

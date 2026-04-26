@@ -228,18 +228,14 @@ bool Game::is_sliding_check(const Position &start, int dir_x, int dir_y,
 }
 
 bool Game::in_mate(const bool &white) const {
-  // check if king currently in check
-  // move king to each square, check if king will be in check
-
-  // check all
+  return (in_check(white) && !has_legal_moves(white));
 }
 
 bool Game::in_stalemate(const bool &white) const {
-  // move kind to each square, check if king will be in check
-  // check if king NOT currently in check
+  return (!in_check(white) && !has_legal_moves(white));
 }
 
-bool Game::has_legal_moves(const bool &white) {
+bool Game::has_legal_moves(const bool &white) const {
   for (Occ_Const_Itr cit = board.occ.cbegin(); cit != board.occ.cend(); ++cit) {
     const Position &start = cit->first;
     const Piece *pc = cit->second;
@@ -248,9 +244,26 @@ bool Game::has_legal_moves(const bool &white) {
     if (pc->is_white() == white) {
       for (Board::iterator bit = board.begin(); bit != board.end(); ++bit) {
         Position end = *bit;
+        // Skip start and end being the same
+        if (start == end) {
+          continue;
+        }
+        try {
+          // See if a move works
+          Game temp = *this;
+          temp.is_white_turn = white;
+          temp.make_move(start, end);
+
+          // Move works!
+          return true;
+        } catch (const Exception &e) {
+          // If it doesn't work, try the next move
+          continue;
+        }
       }
     }
   }
+  return false;
 }
 
 // Return the total material point value of the designated player
