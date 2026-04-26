@@ -11,9 +11,10 @@ namespace Chess {
 class Mystery : public Piece {
 
 public:
-  bool legal_move_shape(const Position &, const Position &) const override {
+  bool legal_move_shape(const Position &, const Position &) const override;
+  /*{
     return false;
-  }
+  }*/
 
   char to_ascii() const override { return is_white() ? 'M' : 'm'; }
 

@@ -23,9 +23,8 @@ const Piece *Board::operator()(const Position &position) const {
 }
 
 void Board::add_piece(const Position &position, const char &piece_designator) {
-  /////////////////////////
-  // [REPLACE THIS STUB] //
-  /////////////////////////
+  // claim piece's identity
+  char c = piece_designator;
 
   //claim piece's identity
   char c = piece_designator;
@@ -41,7 +40,7 @@ void Board::add_piece(const Position &position, const char &piece_designator) {
   char col = position.first;
   char row = position.second;
 
-if (!(col >= 'A' && col <= 'H' && row >= '1' && row <= '8')) {
+  if (!(col >= 'A' && col <= 'H' && row >= '1' && row <= '8')) {
     throw Chess::Exception("invalid position");
 }
   
@@ -52,10 +51,30 @@ if (!(col >= 'A' && col <= 'H' && row >= '1' && row <= '8')) {
     }
   }
 
-
-
   occ[position] = create_piece(piece_designator);
+}
 
+// Helper function to move piece
+void Board::move_piece(const Position &fromPos, const Position &toPos) {
+  Piece *moving = occ[fromPos];
+  if (occ.find(toPos) != occ.end()) {
+    delete occ[toPos];
+    occ.erase(toPos);
+  }
+  occ[toPos] = moving;
+  occ.erase(fromPos);
+}
+
+// Helper function to replace piece
+void Board::replace_piece(const Position &position,
+                          const char &piece_designator) {
+  std::map<Position, Piece *>::iterator it = occ.find(position);
+  if (it != occ.end()) {
+    delete it->second;
+    occ.erase(it);
+  }
+  Piece *newPiece = create_piece(piece_designator);
+  occ[position] = newPiece;
 }
 
 void Board::display() const { std::cout << *this; }
