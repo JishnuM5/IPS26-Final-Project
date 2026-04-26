@@ -54,7 +54,6 @@ Board::Board(const Board &other) {
   }
 }
 
-// copy assignment
 Board &Board::operator=(const Board &other) {
   if (this != &other) {
     for (Occ_Itr it = occ.begin(); it != occ.end(); ++it) {

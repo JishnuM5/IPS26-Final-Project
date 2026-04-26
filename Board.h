@@ -17,16 +17,18 @@
 #include <stdexcept>
 
 namespace Chess {
-// Defining   iterator aliases to be used throughout the program
+// Defining iterator aliases to be used throughout the program
 using Occ_Itr = std::map<Position, Piece *>::iterator;
 using Occ_Const_Itr = std::map<Position, Piece *>::const_iterator;
 
 class Board {
 
 public:
+  // Iterator that goes over every square in the board
   class iterator {
 
   public:
+    // Constructor
     iterator(char c, char r) : col(c), row(r) {}
 
     // Dereference
