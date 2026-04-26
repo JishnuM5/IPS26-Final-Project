@@ -83,9 +83,6 @@ Game::Game() : is_white_turn(true) {
 }
 
 void Game::make_move(const Position &start, const Position &end) {
-  if (start == end) {
-    throw Exception("start position cannot be end position");
-  }
 
   if (start.first < 'A' || start.first > 'H' || start.second < '1' ||
       start.second > '8') {
