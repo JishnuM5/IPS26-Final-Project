@@ -100,6 +100,19 @@ public:
   // one past the board is A9
   iterator end() const { return iterator('A', '9'); }
 
+  //Board destructor
+  ~Board() {
+    for (std::map<Position, Piece*>::iterator it = occ.begin(); it != occ.end(); ++it) {
+      delete it->second;
+    }
+  }
+
+  //Board copy constructor
+  Board(const Board &other);
+
+  //copy assignment overload
+  Board &operator=(const Board &other);
+
 private:
   // The sparse map storing the pieces, keyed off locations
   std::map<Position, Piece *> occ;
