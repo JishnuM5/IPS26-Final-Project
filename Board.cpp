@@ -24,7 +24,7 @@ const Piece *Board::operator()(const Position &position) const {
 
 void Board::add_piece(const Position &position, const char &piece_designator) {
   // claim piece's identity
-  char c = piece_designator.to_ascii();
+  char c = piece_designator;
 
   // throw invalid designator error
   if (!(c == 'K' || c == 'k' || c == 'Q' || c == 'q' || c == 'B' || c == 'b' ||
@@ -34,9 +34,8 @@ void Board::add_piece(const Position &position, const char &piece_designator) {
   }
 
   // throw invalid position error
-
-  char col = position->first;
-  char row = position->second;
+  char col = position.first;
+  char row = position.second;
 
   if (!(col >= 'A' && col <= 'H' && row >= '1' && row <= '8')) {
     throw Chess::Exception("invalid position");
@@ -66,7 +65,8 @@ void Board::move_piece(const Position &fromPos, const Position &toPos) {
 }
 
 // Helper function to replace piece
-void Board::replace_piece(const Position &position, const char &piece_designator) {
+void Board::replace_piece(const Position &position,
+                          const char &piece_designator) {
   std::map<Position, Piece *>::iterator it = occ.find(position);
   if (it != occ.end()) {
     delete it->second;

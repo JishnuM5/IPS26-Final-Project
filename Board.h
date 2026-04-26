@@ -14,57 +14,50 @@
 
 namespace Chess {
 
-  class Board {
+class Board {
+
+public:
+  class iterator {
 
   public:
+    iterator(char c, char r) : col(c), row(r) {}
 
-    class iterator {
+    // Dereference
+    Position operator*() const { return Position(col, row); }
 
-    public:
-
-      iterator(char c, char r) : col(c), row(r) {}
-
-      //Dereference
-      Position operator*() const {
-        return Position(col, row);
+    // Prefix overload
+    iterator &operator++() {
+      if (col < 'H') {
+        col++;
       }
 
-      //Prefix overload 
-      iterator& operator++() {
-        if (col < 'H') {
-          col++;
-        }
-
-        else {
-          col = 'A';
-          row++;
-        }
-        return *this;
+      else {
+        col = 'A';
+        row++;
       }
+      return *this;
+    }
 
-      //post fix overload
-      iterator operator++(int) {
-        iterator tmp = *this;
-        ++(*this);
-        return tmp;
-      }
+    // post fix overload
+    iterator operator++(int) {
+      iterator tmp = *this;
+      ++(*this);
+      return tmp;
+    }
 
-      //overload == for !=
-      bool operator==(const iterator& other) const {
-        bool verdict = (col == other.col) && (row == other.row);
-        return verdict;
-      }
+    // overload == for !=
+    bool operator==(const iterator &other) const {
+      bool verdict = (col == other.col) && (row == other.row);
+      return verdict;
+    }
 
-      //!+ overload
-      bool operator!=(const iterator& other) const {
-        return !(*this == other);
-      }
+    //!+ overload
+    bool operator!=(const iterator &other) const { return !(*this == other); }
 
-    private:
-      char col;
-      char row;
-    };
-
+  private:
+    char col;
+    char row;
+  };
 
   // Throughout, we will be accessing board positions using Position defined in
   // Piece.h. The assumption is that the first value is the column with values
@@ -98,18 +91,14 @@ namespace Chess {
   // Returns true if the board has the right number of kings on it
   bool has_valid_kings() const;
 
-  //so that Game can access private board field
+  // so that Game can access private board field
   friend class Game;
 
-   //first square on baord is A1
-  iterator begin() const {
-    return iterator('A', '1');
-  }
+  // first square on baord is A1
+  iterator begin() const { return iterator('A', '1'); }
 
-  //one past the board is A9
-  iterator end() const {
-    return iterator('A', '9');
-  }
+  // one past the board is A9
+  iterator end() const { return iterator('A', '9'); }
 
 private:
   // The sparse map storing the pieces, keyed off locations

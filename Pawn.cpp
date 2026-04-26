@@ -11,14 +11,14 @@ bool Pawn::legal_move_shape(const Position &start, const Position &end) const {
   int direction;
   if (is_white()) {
     direction = 1;
-  }
-  else {
+  } else {
     direction = -1;
   }
   if (rowDiff == direction) {
     return true;
   }
-  if ((is_white() && start.second == '2' && rowDiff == 2 * direction) || (!is_white() && start.second == '7' && rowDiff == 2 * direction)) {
+  if ((is_white() && start.second == '2' && rowDiff == 2 * direction) ||
+      (!is_white() && start.second == '7' && rowDiff == 2 * direction)) {
     return true;
   }
   return false;
