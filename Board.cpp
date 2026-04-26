@@ -97,4 +97,36 @@ std::ostream &operator<<(std::ostream &os, const Board &board) {
   }
   return os;
 }
+
+//copy constructor
+Board::Board(const Board &other) {
+  for (std::map<Position, Piece *>::const_iterator it = other.occ.begin(); it != other.occ.end(); ++it) {
+    if (it->second != nullptr) {
+      occ[it->first] = create_piece(it->second->to_ascii());
+    }
+  }
+}
+
+//copy assignment
+Board &Board::operator=(const Board &other) {
+  if (this != &other) {
+    for (std::map<Position, Piece *>::iterator it = occ.begin(); it != occ.end(); ++it) {
+      delete it->second;
+    }
+
+    occ.clear();
+
+    
+    for (std::map<Position, Piece *>::const_iterator it = other.occ.begin(); it != other.occ.end(); ++it) {
+      //begin collab w/ chatGPT 5.2
+    //pavan was struggling identifying the framework to perform a deep copy
+      if (it->second != nullptr) {
+        occ[it->first] = create_piece(it->second->to_ascii());
+        //end collab w/ chatGPT 5.2
+      }
+    }
+  }
+  return *this;
+}
+
 } // namespace Chess
