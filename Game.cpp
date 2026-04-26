@@ -146,10 +146,11 @@ void Game::make_move(const Position &start, const Position &end) {
   }
   board.move_piece(start, end);
   const Piece *p = board(end);
-  if (p->to_ascii() == 'P' && end.second == '8') {
+  char type = p->to_ascii();
+  if (type == 'P' && end.second == '8') {
     board.replace_piece(end, 'Q');
   }
-  if (p->to_ascii() == 'p' && end.second == '1') {
+  if (type == 'p' && end.second == '1') {
     board.replace_piece(end, 'q');
   }
   is_white_turn = !is_white_turn;
