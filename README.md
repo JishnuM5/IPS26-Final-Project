@@ -9,7 +9,7 @@
 | Implement Board add_piece function | 2 | None | Pavan | 19 April | Done |
 | Override Board operator() | 2 | None | Jishnu | 20 April | Done |
 | Implement Board display() function | 3 | None | Jishnu | 22 April | Done |
-| Implement Board iterator | 4 | None | Pavan | 22 April | In Progress |
+| Implement Board iterator | 4 | None | Pavan | 22 April | Done |
 | Implement king file | 2 | None | Jishnu | 22 April | Done |
 | Implement queen file | 3 | None | Jishnu | 22 April | Done |
 | Implement rook file | 2 | None | Jishnu | 22 April | Done |
@@ -31,3 +31,6 @@
 During testing, each function should:
 * Successfully run without memory leaks
 * Handle all edge cases/errors outlined in the documentation
+
+### Note
+There are commits, according to `git log`, that are by from a `users.noreply.github.com`. These may have less than 6 commits. If you look at commits that actually come from our accounts, you shall see that all users have more than 6 commits (in fact, we all have about 20 each).
