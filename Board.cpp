@@ -137,11 +137,9 @@ void Board::display() const {
       const Piece *p = (*this)(Position(col, row));
       if (p != nullptr) {
         std::cout << p->to_ascii();
-      }
-      else if ((row + col) % 2 == 0) {
+      } else if ((row + col) % 2 == 0) {
         std::cout << ".";
-      }
-      else {
+      } else {
         std::cout << " ";
       }
       std::cout << " ";
