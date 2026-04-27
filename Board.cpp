@@ -128,7 +128,29 @@ void Board::replace_piece(const Position &position,
 }
 // END: add_piece
 
-void Board::display() const { std::cout << *this; }
+void Board::display() const {
+  std::cout << "    A B C D E F G H" << std::endl;
+  std::cout << "  +-----------------+" << std::endl;
+  for (char row = '8'; row >= '1'; row--) {
+    std::cout << row << " | ";
+    for (char col = 'A'; col <= 'H'; col++) {
+      const Piece *p = (*this)(Position(col, row));
+      if (p != nullptr) {
+        std::cout << p->to_ascii();
+      }
+      else if ((row + col) % 2 == 0) {
+        std::cout << ".";
+      }
+      else {
+        std::cout << " ";
+      }
+      std::cout << " ";
+    }
+    std::cout << "| " << row << std::endl;
+  }
+  std::cout << "  +-----------------+" << std::endl;
+  std::cout << "    A B C D E F G H" << std::endl;
+}
 
 bool Board::has_valid_kings() const {
   int white_king_count = 0;
