@@ -343,6 +343,7 @@ int Game::point_value(const bool &white) const {
         points += 5;
         break;
 
+        
       case 'Q':
       case 'q':
         points += 9;
