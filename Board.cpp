@@ -128,6 +128,7 @@ void Board::replace_piece(const Position &position,
 }
 // END: add_piece
 
+
 void Board::display() const {
   std::cout << "    A B C D E F G H" << std::endl;
   std::cout << "  +-----------------+" << std::endl;

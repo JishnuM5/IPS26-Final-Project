@@ -54,6 +54,7 @@ public:
       return tmp;
     }
 
+    
     // Overload == for !=
     bool operator==(const iterator &other) const {
       bool verdict = (col == other.col) && (row == other.row);
