@@ -13,9 +13,9 @@ class Mystery : public Piece {
 
 public:
   bool legal_move_shape(const Position &start, const Position &end) const override {
-  int dcc = std::abs(end.first - start.first);
+  int dc = std::abs(end.first - start.first);
   int dr = std::abs(end.second - start.second);
-  return (dcc == 3 && dr == 2) || (dcc == 2 && dr == 3);
+  return (dc == 3 && dr == 2) || (dc == 2 && dr == 3);
 }
 
   char to_ascii() const override { return is_white() ? 'M' : 'm'; }
