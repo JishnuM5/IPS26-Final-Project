@@ -26,11 +26,11 @@
 | Exception handling in main.cpp (L and M commands) | 4 | Game file, all piece pieces, Board file (especially operator>>) | Everybody | 25 April | Done |
 | Memory leak checks | 2 | All implementation done | Everyone | 26 April | Done |
 | Test and debug respective functions | 3 | All implementation done | Everyone | 26 April | Done |
-| README + git log + submission prep | 1 | Everything must be complete for submission prep | TBD | 26 April | Done | 
+| README + git log + submission prep | 1 | Everything must be complete for submission prep | Jishnu | 26 April | Done | 
 
 During testing, each function should:
 * Successfully run without memory leaks
 * Handle all edge cases/errors outlined in the documentation
 
-TODO:
-* does point_value have to account for mystery_piece?
+### Note
+There are commits, according to `git log`, that are by from a `users.noreply.github.com`. These may have less than 6 commits. If you look at commits that actually come from our accounts, you shall see that all users have more than 6 commits (in fact, we all have about 20 each).
