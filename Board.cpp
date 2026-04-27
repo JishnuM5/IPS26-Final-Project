@@ -9,6 +9,7 @@
 #include "Board.h"
 #include "CreatePiece.h"
 #include "Exceptions.h"
+#include "Terminal.h"
 
 namespace Chess {
 /////////////////////////////////////
@@ -135,14 +136,16 @@ void Board::display() const {
     std::cout << row << " | ";
     for (char col = 'A'; col <= 'H'; col++) {
       const Piece *p = (*this)(Position(col, row));
+      bool light = (row + col - 'A') % 2 == 1;
+      Terminal::color_bg(light ? Terminal::WHITE : Terminal::BLUE);
+
       if (p != nullptr) {
-        std::cout << p->to_ascii();
-      } else if ((row + col) % 2 == 0) {
-        std::cout << ".";
+        std::cout << p->to_unicode() << " ";
+        Terminal::set_default();
       } else {
-        std::cout << " ";
+        std::cout << "  ";
+        Terminal::set_default();
       }
-      std::cout << " ";
     }
     std::cout << "| " << row << std::endl;
   }
