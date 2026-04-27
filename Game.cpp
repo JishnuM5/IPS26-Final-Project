@@ -83,21 +83,20 @@ Game::Game() : is_white_turn(true) {
 }
 
 void Game::make_move(const Position &start, const Position &end) {
-  if (start == end) {
-    throw Exception("start position cannot be end position");
-  }
 
   if (start.first < 'A' || start.first > 'H' || start.second < '1' ||
       start.second > '8') {
     throw Exception("start position is not on board");
   }
-  const Piece *startPiece = board(start);
-  if (startPiece == nullptr) {
-    throw Exception("no piece at start position");
-  }
+
   if (end.first < 'A' || end.first > 'H' || end.second < '1' ||
       end.second > '8') {
     throw Exception("end position is not on board");
+  }
+
+  const Piece *startPiece = board(start);
+  if (startPiece == nullptr) {
+    throw Exception("no piece at start position");
   }
   if (startPiece->is_white() != is_white_turn) {
     throw Exception("piece color and turn do not match");
@@ -146,10 +145,11 @@ void Game::make_move(const Position &start, const Position &end) {
   }
   board.move_piece(start, end);
   const Piece *p = board(end);
-  if (p->to_ascii() == 'P' && end.second == '8') {
+  char type = p->to_ascii();
+  if (type == 'P' && end.second == '8') {
     board.replace_piece(end, 'Q');
   }
-  if (p->to_ascii() == 'p' && end.second == '1') {
+  if (type == 'p' && end.second == '1') {
     board.replace_piece(end, 'q');
   }
   is_white_turn = !is_white_turn;

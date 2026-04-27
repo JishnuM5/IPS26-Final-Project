@@ -105,14 +105,21 @@ int main(int argc, char *argv[]) {
         // an exception is caught here
         std::string argument;
         std::cin >> argument;
+        try {
         std::ifstream ifs;
         ifs.open(argument);
         ifs >> game;
         ifs.close();
         // Check that the game is valid
         assert(game.is_valid_game());
+        }
+        catch (const Chess::Exception &e) {
+          std::cerr << e.what() << std::endl;
+          return -1;
+        }
         break;
       }
+
       case 'S':
       case 's': {
         // Write a game to a file
@@ -136,8 +143,13 @@ int main(int argc, char *argv[]) {
           // And make the move
         } else {
           // TODO: add try catch blocks to recover from illegral moves
+          try {
           game.make_move(std::make_pair(argument[0], argument[1]),
                          std::make_pair(argument[2], argument[3]));
+          }
+          catch (const Chess::Exception &e) {
+            std::cerr << "Could not make move: " << e.what() << std::endl;
+          }
         }
         break;
       }
