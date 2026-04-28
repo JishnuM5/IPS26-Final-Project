@@ -210,7 +210,7 @@ bool Game::in_check(const bool &white) const {
                       attacker_pos.second + step_y};
       bool blocked = false;
       while (cur != king_pos) {
-        // If there's a piece in the way
+        // If there's a piece in the way, it's blocked, move onto next piece
         if (board(cur) != nullptr) {
           blocked = true;
           break;
@@ -218,6 +218,7 @@ bool Game::in_check(const bool &white) const {
         cur.first = cur.first + step_x;
         cur.second = cur.second + step_y;
       }
+      // If path is clear, then this piece is checking the king, return true
       if (!blocked) {
         return true;
       }
