@@ -108,47 +108,60 @@ void Board::add_piece(const Position &position, const char &piece_designator) {
 }
 
 void Board::move_piece(const Position &fromPos, const Position &toPos) {
+  // piece we are moving
   Piece *moving = occ[fromPos];
+  // if something is at the destination, remove it
   if (occ.find(toPos) != occ.end()) {
     delete occ[toPos];
     occ.erase(toPos);
   }
+  // place the piece at the new position
   occ[toPos] = moving;
+  // remove the piece from the old position
   occ.erase(fromPos);
 }
 
 void Board::replace_piece(const Position &position,
                           const char &piece_designator) {
+  // if there is a piece at the given position, remove it
   Occ_Itr it = occ.find(position);
   if (it != occ.end()) {
     delete it->second;
     occ.erase(it);
   }
+  // make the new piece and put it on this square
   Piece *newPiece = create_piece(piece_designator);
   occ[position] = newPiece;
 }
 // END: add_piece
 
 void Board::display() const {
+  // labels at the top of the board
   std::cout << "    A B C D E F G H" << std::endl;
   std::cout << "  +-----------------+" << std::endl;
+  // iterate from the top row down
   for (char row = '8'; row >= '1'; row--) {
     std::cout << row << " | ";
+    // check each square in this row
     for (char col = 'A'; col <= 'H'; col++) {
       const Piece *p = (*this)(Position(col, row));
+      // decide if square is light or dark
       bool light = (row + col - 'A') % 2 == 1;
       Terminal::color_bg(light ? Terminal::WHITE : Terminal::BLUE);
-
+      // print it if the square contains a piece
       if (p != nullptr) {
         std::cout << p->to_unicode() << " ";
         Terminal::set_default();
       } else {
+        // leave blank if square is empty
         std::cout << "  ";
         Terminal::set_default();
       }
     }
+    // print the row number again on the right
     std::cout << "| " << row << std::endl;
   }
+  // bottom border
   std::cout << "  +-----------------+" << std::endl;
   std::cout << "    A B C D E F G H" << std::endl;
 }

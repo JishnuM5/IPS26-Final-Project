@@ -11,24 +11,31 @@ namespace Chess {
 //////////////////////////////////////////
 std::istream &operator>>(std::istream &is, Game &game) {
   Board temp;
+  // read the board from the top row to the bottom row
   for (char r = '8'; r >= '1'; r--) {
     std::string line;
     is >> line;
+    // check if rows are the right size
     if (!is || line.length() != 8) {
       throw Exception("error reading game file");
     }
+    // iterate through all the squares in the row
     for (char c = 'A'; c <= 'H'; c++) {
       char piece = line[c - 'A'];
+      // if square is not empty, add the piece
       if (piece != '-') {
         temp.add_piece(Position(c, r), piece);
       }
     }
   }
+  // get whose turn it is
   char turn;
   is >> turn;
+  // ensure the turn we got is valid
   if (!is || (turn != 'w' && turn != 'b')) {
     throw Exception("error reading game file");
   }
+  // update the game
   game.board = temp;
   game.is_white_turn = (turn == 'w');
   return is;
@@ -83,7 +90,7 @@ Game::Game() : is_white_turn(true) {
 }
 
 void Game::make_move(const Position &start, const Position &end) {
-
+  // check both positions are on the board
   if (start.first < 'A' || start.first > 'H' || start.second < '1' ||
       start.second > '8') {
     throw Exception("start position is not on board");
@@ -93,18 +100,22 @@ void Game::make_move(const Position &start, const Position &end) {
       end.second > '8') {
     throw Exception("end position is not on board");
   }
-
+  // get the piece we are trying to move
   const Piece *startPiece = board(start);
   if (startPiece == nullptr) {
     throw Exception("no piece at start position");
   }
+  // ensure it is this player's turn
   if (startPiece->is_white() != is_white_turn) {
     throw Exception("piece color and turn do not match");
   }
+  // check what is at the destination
   const Piece *endPiece = board(end);
+  // ensure piece is not landing on your own piece
   if (endPiece != nullptr && endPiece->is_white() == startPiece->is_white()) {
     throw Exception("cannot capture own piece");
   }
+  // see if the move is a capture
   bool isCap = (endPiece != nullptr);
   if (isCap && !startPiece->legal_capture_shape(start, end)) {
     throw Exception("illegal capture shape");
@@ -112,6 +123,7 @@ void Game::make_move(const Position &start, const Position &end) {
   if (!isCap && !startPiece->legal_move_shape(start, end)) {
     throw Exception("illegal move shape");
   }
+  // check if path is blocked for pieces that move in a straight line
   int colDiff = end.first - start.first;
   int rowDiff = end.second - start.second;
   if (colDiff == 0 || rowDiff == 0 || std::abs(colDiff) == std::abs(rowDiff)) {
@@ -127,6 +139,7 @@ void Game::make_move(const Position &start, const Position &end) {
     } else if (rowDiff < 0) {
       rowStep = -1;
     }
+    // travel from start to end to ensure path is not blocked
     Position curr = start;
     curr.first += colStep;
     curr.second += rowStep;
@@ -138,12 +151,16 @@ void Game::make_move(const Position &start, const Position &end) {
       curr.second += rowStep;
     }
   }
+  // test the move with a copy
   Game temp = *this;
   temp.board.move_piece(start, end);
+  // check if move causes a check
   if (temp.in_check(is_white_turn)) {
     throw Exception("move exposes check");
   }
+  // do the move
   board.move_piece(start, end);
+  // pawn promotion
   const Piece *p = board(end);
   char type = p->to_ascii();
   if (type == 'P' && end.second == '8') {
@@ -152,6 +169,7 @@ void Game::make_move(const Position &start, const Position &end) {
   if (type == 'p' && end.second == '1') {
     board.replace_piece(end, 'q');
   }
+  // players switch turns
   is_white_turn = !is_white_turn;
 }
 
