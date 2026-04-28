@@ -2,8 +2,10 @@
 // (glee97)
 
 #include "Game.h"
+#include "Board.h"
 #include "Exceptions.h"
 #include <cassert>
+#include <cstddef>
 
 namespace Chess {
 //////////////////////////////////////////
@@ -173,76 +175,130 @@ void Game::make_move(const Position &start, const Position &end) {
   is_white_turn = !is_white_turn;
 }
 
-// START: make move
+// START: mate functions
 bool Game::in_check(const bool &white) const {
+
   // Get position of king
   const Position king_pos = get_king_pos(white);
-  bool is_attacker_white = !white;
+  for (Occ_Const_Itr cit = board.occ.cbegin(); cit != board.occ.cend(); ++cit) {
+    Position attacker_pos = cit->first;
+    Piece *attacker = cit->second;
 
-  // Check if pawn is in diagonal above
-  int dir_py = is_attacker_white ? -1 : 1;
-  char pawn = is_attacker_white ? 'P' : 'p';
-  for (int dir_px : {-1, 1}) {
-    if (Board::pos_on_board(king_pos.first + dir_px,
-                            king_pos.second + dir_py)) {
-      const Piece *p_pc =
-          board(Position(king_pos.first + dir_px, king_pos.second + dir_py));
-      if (p_pc) {
-        if (p_pc->to_ascii() == pawn) {
-          return true;
-        }
-      }
+    // If not an opposing piece, continue to check next piece
+    if (attacker == nullptr || attacker->is_white() == white) {
+      continue;
     }
-  }
 
-  // Check if any opposing knights at knight jump
-  const int knight_moves[8][2] = {{1, 2},   {2, 1},   {2, -1}, {1, -2},
-                                  {-1, -2}, {-2, -1}, {-2, 1}, {-1, 2}};
-  char knight = is_attacker_white ? 'N' : 'n';
-  for (int i = 0; i < 8; i++) {
-    int nx = king_pos.first + knight_moves[i][0];
-    int ny = king_pos.second + knight_moves[i][1];
-    if (Board::pos_on_board(nx, ny)) {
-      const Piece *n_pc = board(Position(nx, ny));
-      if (n_pc) {
-        if (n_pc->to_ascii() == knight) {
-          return true;
-        }
-      }
-    }
-  }
+    // If the piece's legal move shape doesn't reach the king, continue to check
+    // next piece
+    if (!(attacker->legal_capture_shape(attacker_pos, king_pos)))
+      continue;
 
-  // Check sliding pieces
-  const int directions[8][2] = {{1, 0}, {-1, 0}, {0, 1},  {0, -1},
-                                {1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
-  for (int i = 0; i < 8; i++) {
-    if (is_sliding_check(king_pos, directions[i][0], directions[i][1],
-                         is_attacker_white)) {
+    // Check whether the piece moves straight
+    int dir_x = king_pos.first - attacker_pos.first;
+    int dir_y = king_pos.second - attacker_pos.second;
+    bool straight =
+        (dir_x == 0) || (dir_y == 0) || (std::abs(dir_x) == std::abs(dir_y));
+
+    // If it doesn't move straight, it can jump over pieces, so return true
+    if (!straight) {
       return true;
-    }
-  }
-
-  // Check for adjacent king
-  char opp_king = is_attacker_white ? 'K' : 'k';
-  for (int dir_kx : {-1, 0, 1}) {
-    for (int dir_ky : {-1, 0, 1}) {
-      if (dir_kx == 0 && dir_ky == 0) {
-        continue;
-      }
-      int kx = king_pos.first + dir_kx;
-      int ky = king_pos.second + dir_ky;
-      if (Board::pos_on_board(kx, ky)) {
-        const Piece *k_pc = board(Position(kx, ky));
-        if (k_pc) {
-          if (k_pc->to_ascii() == opp_king) {
-            return true;
-          }
+    } else {
+      int step_x = set_step_value(dir_x);
+      int step_y = set_step_value(dir_y);
+      Position cur = {attacker_pos.first + step_x,
+                      attacker_pos.second + step_y};
+      bool blocked = false;
+      while (cur != king_pos) {
+        if (board(cur) != nullptr) {
+          blocked = true;
+          break;
         }
+        cur.first = cur.first + step_x;
+        cur.second = cur.second + step_y;
+      }
+      if (!blocked) {
+        return true;
       }
     }
   }
 
-  return false;
+  // bool is_attacker_white = !white;
+
+  // // Check if pawn is in diagonal above
+  // int dir_py = is_attacker_white ? -1 : 1;
+  // char pawn = is_attacker_white ? 'P' : 'p';
+  // for (int dir_px : {-1, 1}) {
+  //   if (Board::pos_on_board(king_pos.first + dir_px,
+  //                           king_pos.second + dir_py)) {
+  //     const Piece *p_pc =
+  //         board(Position(king_pos.first + dir_px, king_pos.second + dir_py));
+  //     if (p_pc) {
+  //       if (p_pc->to_ascii() == pawn) {
+  //         return true;
+  //       }
+  //     }
+  //   }
+  // }
+
+  // // Check if any opposing knights at knight jump
+  // const int knight_moves[8][2] = {{1, 2},   {2, 1},   {2, -1}, {1, -2},
+  //                                 {-1, -2}, {-2, -1}, {-2, 1}, {-1, 2}};
+  // char knight = is_attacker_white ? 'N' : 'n';
+  // for (int i = 0; i < 8; i++) {
+  //   int nx = king_pos.first + knight_moves[i][0];
+  //   int ny = king_pos.second + knight_moves[i][1];
+  //   if (Board::pos_on_board(nx, ny)) {
+  //     const Piece *n_pc = board(Position(nx, ny));
+  //     if (n_pc) {
+  //       if (n_pc->to_ascii() == knight) {
+  //         return true;
+  //       }
+  //     }
+  //   }
+  // }
+
+  // // Check sliding pieces
+  // const int directions[8][2] = {{1, 0}, {-1, 0}, {0, 1},  {0, -1},
+  //                               {1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
+  // for (int i = 0; i < 8; i++) {
+  //   if (is_sliding_check(king_pos, directions[i][0], directions[i][1],
+  //                        is_attacker_white)) {
+  //     return true;
+  //   }
+  // }
+
+  // // Check for adjacent king
+  // char opp_king = is_attacker_white ? 'K' : 'k';
+  // for (int dir_kx : {-1, 0, 1}) {
+  //   for (int dir_ky : {-1, 0, 1}) {
+  //     if (dir_kx == 0 && dir_ky == 0) {
+  //       continue;
+  //     }
+  //     int kx = king_pos.first + dir_kx;
+  //     int ky = king_pos.second + dir_ky;
+  //     if (Board::pos_on_board(kx, ky)) {
+  //       const Piece *k_pc = board(Position(kx, ky));
+  //       if (k_pc) {
+  //         if (k_pc->to_ascii() == opp_king) {
+  //           return true;
+  //         }
+  //       }
+  //     }
+  //   }
+  // }
+
+  // return false;
+}
+
+int Game::set_step_value(int dir) const {
+  if (dir > 0) {
+    return 1;
+  } else if (dir < 0) {
+    return -1;
+  } else {
+    return 0;
+  }
 }
 
 Position Game::get_king_pos(const bool &white) const {
@@ -361,7 +417,6 @@ int Game::point_value(const bool &white) const {
         points += 5;
         break;
 
-        
       case 'Q':
       case 'q':
         points += 9;

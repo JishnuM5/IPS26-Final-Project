@@ -59,6 +59,8 @@ private:
   // Is it white's turn?
   bool is_white_turn;
 
+  int set_step_value(int dir) const;
+
   // in_check: helper that gets the position of the king
   Position get_king_pos(const bool &white) const;
 
